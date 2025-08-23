@@ -15,21 +15,28 @@ namespace Library_Management_Domain.Entities
         public string? Description { get; set; } = default!;
         public string? Genre { get;set; } = default!;
         public DateTime? PublishedDate { get; set; } = default!;
-
+        public bool IsArchived { get; set; }
+        public Guid BookId { get; set; }
+        public string AuthorName { get; set; }
+        public string CoverImageUrl { get; set; }
+        public IEnumerable<object> Copies { get; set; }
     }
 
     public class BookCopy
     {
         public Guid Id { get; set; }
-        public string? CoverImageUrl { get; set; } = default!;
-        public string? Condition { get; set; } = default!;
-        public string? Source { get; set; } = default!;
-        public DateTime? AddedDate { get; set; } = default!;
-        public DateTime? PulloutDate { get; set; } = default!;
-        public string? PulloutReason { get; set; } = default!;
+        public Book Book { get; set; }
 
-        public Book? Book { get; set; } = default!;
+        public string CoverImageUrl { get; set; }
+        public string Condition { get; set; }
+        public string Source { get; set; }
+        public DateTime AddedDate { get; set; }
+
+        // Pull-out fields
+        public DateTime? PulloutDate { get; set; }
+        public string? PulloutReason { get; set; }
     }
+
 
 
 
@@ -40,6 +47,7 @@ namespace Library_Management_Domain.Entities
         public string? Biography { get; set; } = default!;
         public DateTime? BirthDate { get; set; } = default!;
         public string? ProfileImageUrl { get; set; } = default!;
+        public bool IsArchived { get; set; } = false;
 
         public List<Book> Books { get; set; } = [];
     }
