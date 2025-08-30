@@ -36,7 +36,7 @@ namespace Library_Management_Domain.Entities
         public DateTime? PulloutDate { get; set; }
         public string? PulloutReason { get; set; }
     }
-
+ 
 
 
 
